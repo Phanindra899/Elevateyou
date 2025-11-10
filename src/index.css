@@ -1,0 +1,111 @@
+/* Global styles */
+/* Font optimization with display swap for better loading performance */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap&text=abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,;:?!()%&');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-color: #1E90FF;
+  --secondary-color: #FF7F50;
+  --accent-color: #32CD32;
+}
+
+/* Font display optimization */
+@font-face {
+  font-family: 'Poppins';
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  font-display: swap;
+}
+
+body {
+  font-family: 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #333;
+  scroll-behavior: smooth;
+  text-rendering: optimizeSpeed;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Animation for elements - optimized for performance */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in;
+  will-change: opacity;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Custom button styles with touch-friendly sizing */
+.btn-primary {
+  @apply bg-[#1E90FF] hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl;
+  min-height: 44px; /* Touch-friendly size */
+}
+
+.btn-secondary {
+  @apply bg-white hover:bg-gray-100 text-[#1E90FF] border border-[#1E90FF] font-bold py-3 px-6 rounded-lg transition-all duration-300 shadow-md hover:shadow-lg;
+  min-height: 44px; /* Touch-friendly size */
+}
+
+/* Section spacing */
+section {
+  @apply py-16;
+}
+
+/* Card hover effects */
+.hover-card {
+  @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+}
+
+/* Custom scrollbar - only apply on desktop */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #1570cd;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 767px) {
+  .btn-primary, .btn-secondary {
+    @apply py-2 px-4;
+    min-height: 44px;
+  }
+  
+  section {
+    @apply py-10;
+  }
+}
+
+/* Content visibility optimization for below-fold content */
+.optimize-visibility {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 500px;
+}
